@@ -1,23 +1,16 @@
 #include "Fixed.hpp"
-#include <ostream>
 
 Fixed::Fixed(void) { std::cout << "Default constructor called" << std::endl; }
 
-Fixed::Fixed(Fixed const &src)
-{
-  std::cout << "Copy constructor called" << std::endl;
-  *this = src;
-}
+Fixed::Fixed(Fixed const &src) { *this = src; }
 
 Fixed::Fixed(const int iValue)
 {
-  std::cout << "Int constructor called" << std::endl;
   this->_fixedValue = roundf(iValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::Fixed(const float fValue)
 {
-  std::cout << "Float constructor called" << std::endl;
   this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
 }
 
@@ -25,10 +18,29 @@ Fixed::~Fixed(void) { std::cout << "Destructor called" << std::endl; }
 
 Fixed &Fixed::operator=(Fixed const &rhs)
 {
-  std::cout << "Copy assignement operator called" << std::endl;
   if (this != &rhs)
     this->_fixedValue = rhs.getRawBits();
   return *this;
+}
+
+Fixed Fixed::operator+(Fixed const &f)
+{
+  return (this->_fixedValue + f.getRawBits());
+}
+
+Fixed Fixed::operator-(Fixed const &f)
+{
+  return (this->_fixedValue - f.getRawBits());
+}
+
+Fixed Fixed::operator*(Fixed const &f)
+{
+  return (this->_fixedValue * f.getRawBits());
+}
+
+Fixed Fixed::operator/(Fixed const &f)
+{
+  return (this->_fixedValue / f.getRawBits());
 }
 
 int Fixed::toInt(void) const
@@ -41,11 +53,7 @@ float Fixed::toFloat(void) const
   return ((float)this->_fixedValue / (1 << Fixed::_fractBits));
 }
 
-int Fixed::getRawBits(void) const
-{
-  std::cout << "getRawBits member function called" << std::endl;
-  return this->_fixedValue;
-}
+int Fixed::getRawBits(void) const { return this->_fixedValue; }
 
 void Fixed::setRawBits(int const raw)
 {

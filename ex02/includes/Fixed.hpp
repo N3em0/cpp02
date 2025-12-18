@@ -14,6 +14,21 @@ public:
   ~Fixed();
 
   Fixed &operator=(Fixed const &rhs);
+  bool operator>(Fixed const &f);
+  bool operator<(Fixed const &f);
+  bool operator>=(Fixed const &f);
+  bool operator<=(Fixed const &f);
+  bool operator==(Fixed const &f);
+  bool operator!=(Fixed const &f);
+  Fixed operator*(Fixed const &f);
+  Fixed operator+(Fixed const &f);
+  Fixed operator-(Fixed const &f);
+  Fixed operator/(Fixed const &f);
+
+  static int &min(int &fp1, int &fp2);
+  static int &min(const int &fp1, const int &fp2);
+  static int &max(int &fp1, int &fp2);
+  static int &max(const int &fp1, const int &fp2);
 
   float toFloat(void) const;
   int toInt(void) const;

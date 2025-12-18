@@ -1,4 +1,4 @@
-NAME	:=	Towards_a_more_useful_fixed-point_number_class
+NAME	:=	My_First_Class_In_Orthodox_Canonical_Form
 
 SRC_DIR := src
 BUILD_DIR	:=	.build
