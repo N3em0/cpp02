@@ -14,21 +14,25 @@ public:
   ~Fixed();
 
   Fixed &operator=(Fixed const &rhs);
-  bool operator>(Fixed const &f);
-  bool operator<(Fixed const &f);
-  bool operator>=(Fixed const &f);
-  bool operator<=(Fixed const &f);
-  bool operator==(Fixed const &f);
-  bool operator!=(Fixed const &f);
-  Fixed operator*(Fixed const &f);
-  Fixed operator+(Fixed const &f);
-  Fixed operator-(Fixed const &f);
-  Fixed operator/(Fixed const &f);
+  bool operator>(Fixed const &rhs);
+  bool operator<(Fixed const &rhs);
+  bool operator>=(Fixed const &rhs);
+  bool operator<=(Fixed const &rhs);
+  bool operator==(Fixed const &rhs);
+  bool operator!=(Fixed const &rhs);
+  Fixed operator*(Fixed const &rhs);
+  Fixed operator+(Fixed const &rhs);
+  Fixed operator-(Fixed const &rhs);
+  Fixed operator/(Fixed const &rhs);
+  Fixed &operator++(void);
+  Fixed operator++(int);
+  Fixed &operator--(void);
+  Fixed operator--(int);
 
-  static int &min(int &fp1, int &fp2);
-  static int &min(const int &fp1, const int &fp2);
-  static int &max(int &fp1, int &fp2);
-  static int &max(const int &fp1, const int &fp2);
+  static Fixed &min(Fixed &lhs, Fixed &rhs);
+  static Fixed const &min(Fixed const &lhs, Fixed const &rhs);
+  static Fixed &max(Fixed &lhs, Fixed &rhs);
+  static Fixed const &max(Fixed const &lhs, Fixed const &rhs);
 
   float toFloat(void) const;
   int toInt(void) const;
@@ -38,8 +42,11 @@ public:
 private:
   int _fixedValue;
   static const int _fractBits = 8;
+  static const float _epsilon;
 };
 
-std::ostream &operator<<(std::ostream &o, Fixed const &f);
+std::ostream &operator<<(std::ostream &o, Fixed const &rhs);
 
 #endif
+
+// EPSILON = 2^-(_fractBits)

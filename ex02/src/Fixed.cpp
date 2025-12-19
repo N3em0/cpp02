@@ -1,6 +1,8 @@
 #include "Fixed.hpp"
 
-Fixed::Fixed(void) { std::cout << "Default constructor called" << std::endl; }
+const float Fixed::_epsilon = 1.0f / (1 << Fixed::_fractBits);
+
+Fixed::Fixed(void) { this->_fixedValue = 0; }
 
 Fixed::Fixed(Fixed const &src) { *this = src; }
 
@@ -14,7 +16,7 @@ Fixed::Fixed(const float fValue)
   this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
 }
 
-Fixed::~Fixed(void) { std::cout << "Destructor called" << std::endl; }
+Fixed::~Fixed(void) {}
 
 Fixed &Fixed::operator=(Fixed const &rhs)
 {
@@ -23,24 +25,66 @@ Fixed &Fixed::operator=(Fixed const &rhs)
   return *this;
 }
 
-Fixed Fixed::operator+(Fixed const &f)
+bool Fixed::operator>(Fixed const &rhs)
 {
-  return (this->_fixedValue + f.getRawBits());
+  if (this->_fixedValue > rhs.getRawBits())
+    return (true);
+  return (false);
 }
 
-Fixed Fixed::operator-(Fixed const &f)
+bool Fixed::operator<(Fixed const &rhs)
 {
-  return (this->_fixedValue - f.getRawBits());
+  if (this->_fixedValue < rhs.getRawBits())
+    return (true);
+  return (false);
 }
 
-Fixed Fixed::operator*(Fixed const &f)
+bool Fixed::operator>=(Fixed const &rhs)
 {
-  return (this->_fixedValue * f.getRawBits());
+  if (this->_fixedValue >= rhs.getRawBits())
+    return (true);
+  return (false);
 }
 
-Fixed Fixed::operator/(Fixed const &f)
+bool Fixed::operator<=(Fixed const &rhs)
 {
-  return (this->_fixedValue / f.getRawBits());
+  if (this->_fixedValue <= rhs.getRawBits())
+    return (true);
+  return (false);
+}
+
+bool Fixed::operator==(Fixed const &rhs)
+{
+  if (this->_fixedValue == rhs.getRawBits())
+    return (true);
+  return (false);
+}
+
+bool Fixed::operator!=(Fixed const &rhs)
+{
+  if (this->_fixedValue != rhs.getRawBits())
+    return (true);
+  return (false);
+}
+
+Fixed Fixed::operator+(Fixed const &rhs)
+{
+  return (this->_fixedValue + rhs.getRawBits());
+}
+
+Fixed Fixed::operator-(Fixed const &rhs)
+{
+  return (this->_fixedValue - rhs.getRawBits());
+}
+
+Fixed Fixed::operator*(Fixed const &rhs)
+{
+  return (this->toFloat() * rhs.toFloat());
+}
+
+Fixed Fixed::operator/(Fixed const &rhs)
+{
+  return (this->_fixedValue / rhs.getRawBits());
 }
 
 int Fixed::toInt(void) const
@@ -53,6 +97,35 @@ float Fixed::toFloat(void) const
   return ((float)this->_fixedValue / (1 << Fixed::_fractBits));
 }
 
+Fixed Fixed::operator++(int)
+{
+  Fixed tmp(*this);
+  this->_fixedValue =
+      (this->toFloat() + Fixed::_epsilon) * (1 << Fixed::_fractBits);
+  return tmp;
+}
+
+Fixed &Fixed::operator++()
+{
+  this->_fixedValue =
+      (this->toFloat() + Fixed::_epsilon) * (1 << Fixed::_fractBits);
+  return *this;
+}
+
+Fixed Fixed::operator--(int)
+{
+  Fixed tmp(*this);
+  this->_fixedValue =
+      (this->toFloat() - Fixed::_epsilon) * (1 << Fixed::_fractBits);
+  return tmp;
+}
+
+Fixed &Fixed::operator--()
+{
+  this->_fixedValue =
+      (this->toFloat() - Fixed::_epsilon) * (1 << Fixed::_fractBits);
+  return *this;
+}
 int Fixed::getRawBits(void) const { return this->_fixedValue; }
 
 void Fixed::setRawBits(int const raw)
@@ -60,8 +133,28 @@ void Fixed::setRawBits(int const raw)
   this->_fixedValue = roundf(raw * (1 << Fixed::_fractBits));
 }
 
-std::ostream &operator<<(std::ostream &o, Fixed const &f)
+Fixed &Fixed::min(Fixed &lhs, Fixed &rhs)
 {
-  o << f.toFloat();
+  return (lhs.getRawBits() < rhs.getRawBits() ? lhs : rhs);
+}
+
+Fixed &Fixed::max(Fixed &lhs, Fixed &rhs)
+{
+  return (lhs.getRawBits() > rhs.getRawBits() ? lhs : rhs);
+}
+
+const Fixed &Fixed::min(Fixed const &lhs, Fixed const &rhs)
+{
+  return (lhs.getRawBits() < rhs.getRawBits() ? lhs : rhs);
+}
+
+const Fixed &Fixed::max(Fixed const &lhs, Fixed const &rhs)
+{
+  return (lhs.getRawBits() > rhs.getRawBits() ? lhs : rhs);
+}
+
+std::ostream &operator<<(std::ostream &o, Fixed const &rhs)
+{
+  o << rhs.toFloat();
   return o;
 }
