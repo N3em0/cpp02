@@ -2,28 +2,28 @@
 
 const float Fixed::_epsilon = 1.0f / (1 << Fixed::_fractBits);
 
-Fixed::Fixed(void) { this->_fixedValue = 0; }
+Fixed::Fixed(void) : _fixedValue(0) {}
 
-Fixed::Fixed(Fixed const &src) { *this = src; }
+Fixed::Fixed(Fixed const &src) : _fixedValue(src.getRawBits()) {}
 
 Fixed::Fixed(const int iValue)
+    : _fixedValue(roundf(iValue * (1 << Fixed::_fractBits)))
 {
-  this->_fixedValue = roundf(iValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::Fixed(const float fValue)
+    : _fixedValue(roundf(fValue * (1 << Fixed::_fractBits)))
 {
-  this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::~Fixed(void) {}
 
-Fixed &Fixed::operator=(Fixed const &rhs)
-{
-  if (this != &rhs)
-    this->_fixedValue = rhs.getRawBits();
-  return *this;
-}
+// Fixed &Fixed::operator=(Fixed const &rhs)
+// {
+//   if (this != &rhs)
+//     this->_fixedValue = rhs.getRawBits();
+//   return *this;
+// }
 
 bool Fixed::operator>(Fixed const &rhs)
 {

@@ -48,5 +48,3 @@ private:
 std::ostream &operator<<(std::ostream &o, Fixed const &rhs);
 
 #endif
-
-// EPSILON = 2^-(_fractBits)

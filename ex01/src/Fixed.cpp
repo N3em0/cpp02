@@ -1,24 +1,28 @@
 #include "Fixed.hpp"
 #include <ostream>
 
-Fixed::Fixed(void) { std::cout << "Default constructor called" << std::endl; }
+Fixed::Fixed(void) : _fixedValue(0)
+{
+  std::cout << "Default constructor called" << std::endl;
+}
 
-Fixed::Fixed(Fixed const &src)
+Fixed::Fixed(Fixed const &src) : _fixedValue(src.getRawBits())
 {
   std::cout << "Copy constructor called" << std::endl;
-  *this = src;
 }
 
 Fixed::Fixed(const int iValue)
+    : _fixedValue(roundf(iValue * (1 << Fixed::_fractBits)))
 {
   std::cout << "Int constructor called" << std::endl;
-  this->_fixedValue = roundf(iValue * (1 << Fixed::_fractBits));
+  // this->_fixedValue = roundf(iValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::Fixed(const float fValue)
+    : _fixedValue(round(fValue * (1 << Fixed::_fractBits)))
 {
   std::cout << "Float constructor called" << std::endl;
-  this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
+  // this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::~Fixed(void) { std::cout << "Destructor called" << std::endl; }

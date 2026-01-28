@@ -1,16 +1,14 @@
 #include "Fixed.hpp"
 #include <cmath>
 
-Fixed::Fixed(void)
+Fixed::Fixed(void) : _fixedValue(0)
 {
   std::cout << "Default constructor called" << std::endl;
-  this->_fixedValue = 0;
 }
 
-Fixed::Fixed(Fixed const &src)
+Fixed::Fixed(Fixed const &src) : _fixedValue(src.getRawBits())
 {
   std::cout << "Copy constructor called" << std::endl;
-  this->_fixedValue = src.getRawBits();
 }
 
 Fixed::~Fixed(void) { std::cout << "Destructor called" << std::endl; }
@@ -30,5 +28,5 @@ int Fixed::getRawBits(void) const
 
 void Fixed::setRawBits(int const raw)
 {
-  this->_fixedValue = roundf(raw * (1 << Fixed::_fixedValue));
+  this->_fixedValue = roundf(raw * (1 << Fixed::_fractBits));
 }
