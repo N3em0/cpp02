@@ -13,6 +13,7 @@ public:
   ~Fixed();
 
   Fixed &operator=(Fixed const &rhs);
+  Fixed &operator=(int &rhs);
   bool operator>(Fixed const &rhs);
   bool operator<(Fixed const &rhs);
   bool operator>=(Fixed const &rhs);
@@ -22,7 +23,6 @@ public:
   Fixed operator*(Fixed const &rhs);
   Fixed operator+(Fixed const &rhs);
   Fixed operator-(Fixed const &rhs) const;
-  Fixed operator-(Fixed const &rhs);
   Fixed operator/(Fixed const &rhs);
   Fixed &operator++(void);
   Fixed operator++(int);
@@ -38,7 +38,7 @@ public:
   int toInt(void) const;
   int getRawBits(void) const;
   static int getFractBits(void);
-  void setRawBits(int const raw);
+  void setRawBits(float raw);
 
 private:
   int _fixedValue;

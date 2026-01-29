@@ -4,11 +4,7 @@
 
 Point::Point() : _x(0), _y(0) {}
 
-Point::Point(const float xValue, const float yValue)
-    : _x(roundf(xValue * (1 << Fixed::getFractBits()))),
-      _y(roundf(yValue * (1 << Fixed::getFractBits())))
-{
-}
+Point::Point(const float xValue, const float yValue) : _x(xValue), _y(yValue) {}
 
 Point::~Point(void) {}
 

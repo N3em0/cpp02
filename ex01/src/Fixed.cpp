@@ -47,10 +47,7 @@ float Fixed::toFloat(void) const
 
 int Fixed::getRawBits(void) const { return this->_fixedValue; }
 
-void Fixed::setRawBits(int const raw)
-{
-  this->_fixedValue = roundf(raw * (1 << Fixed::_fractBits));
-}
+void Fixed::setRawBits(int const raw) { this->_fixedValue = raw; }
 
 std::ostream &operator<<(std::ostream &o, Fixed const &f)
 {
