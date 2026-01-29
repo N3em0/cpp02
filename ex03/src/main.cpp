@@ -10,8 +10,8 @@ int main()
 
   Point a(-16, 0);
   Point b(-12, 0);
-  Point c(-14, 0);
-  Point point(-14.66, 0);
+  Point c(-14, 4);
+  Point point(-12, 4);
 
   if (bsp(a, b, c, point) == true)
     std::cout << "dedans" << std::endl;

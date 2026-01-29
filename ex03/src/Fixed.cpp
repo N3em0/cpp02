@@ -6,7 +6,7 @@ const float Fixed::_epsilon = 1.0f / (1 << Fixed::_fractBits);
 
 Fixed::Fixed(void) : _fixedValue(0) {}
 
-Fixed::Fixed(Fixed const &src) : _fixedValue(src.getRawBits()) {}
+Fixed::Fixed(Fixed const &src) : _fixedValue(src._fixedValue) {}
 
 Fixed::Fixed(const int iValue)
     : _fixedValue(roundf(iValue * (1 << Fixed::_fractBits)))
@@ -103,7 +103,7 @@ Fixed Fixed::operator*(Fixed const &rhs)
 
 Fixed Fixed::operator/(Fixed const &rhs)
 {
-  if (rhs.getRawBits() == 0)
+  if (rhs._fixedValue == 0)
     return (0);
 
   Fixed result;
@@ -191,22 +191,22 @@ int Fixed::getFractBits(void) { return _fractBits; }
 
 Fixed &Fixed::min(Fixed &lhs, Fixed &rhs)
 {
-  return (lhs.getRawBits() < rhs.getRawBits() ? lhs : rhs);
+  return (lhs._fixedValue < rhs._fixedValue ? lhs : rhs);
 }
 
 Fixed &Fixed::max(Fixed &lhs, Fixed &rhs)
 {
-  return (lhs.getRawBits() > rhs.getRawBits() ? lhs : rhs);
+  return (lhs._fixedValue > rhs._fixedValue ? lhs : rhs);
 }
 
 const Fixed &Fixed::min(Fixed const &lhs, Fixed const &rhs)
 {
-  return (lhs.getRawBits() < rhs.getRawBits() ? lhs : rhs);
+  return (lhs._fixedValue < rhs._fixedValue ? lhs : rhs);
 }
 
 const Fixed &Fixed::max(Fixed const &lhs, Fixed const &rhs)
 {
-  return (lhs.getRawBits() > rhs.getRawBits() ? lhs : rhs);
+  return (lhs._fixedValue > rhs._fixedValue ? lhs : rhs);
 }
 
 std::ostream &operator<<(std::ostream &o, Fixed const &rhs)
