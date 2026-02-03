@@ -13,3 +13,10 @@ Point::Point(Point const &src) : _x(src.getXValue()), _y(src.getYValue()) {}
 Fixed const &Point::getXValue(void) const { return (this->_x); }
 
 Fixed const &Point::getYValue(void) const { return (this->_y); }
+
+Point &Point::operator=(Point const &rhs)
+{
+  if (this != &rhs)
+    *this = rhs;
+  return (*this);
+}

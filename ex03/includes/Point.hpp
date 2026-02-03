@@ -13,9 +13,7 @@ public:
 
   Fixed const &getXValue(void) const;
   Fixed const &getYValue(void) const;
-  void setXValue(Fixed const &x);
-  void setYValue(Fixed const &y);
-  Point &operator=(Fixed const &rhs);
+  Point &operator=(Point const &rhs);
 
 private:
   Fixed const _x;
