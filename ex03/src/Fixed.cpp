@@ -113,34 +113,6 @@ Fixed Fixed::operator/(Fixed const &rhs)
   return (result);
 }
 
-// Fixed Fixed::operator+(Fixed const &rhs)
-// {
-//   return (this->_fixedValue + rhs.getRawBits());
-// }
-//
-// Fixed Fixed::operator-(Fixed const &rhs) const
-// {
-//   // Fixed tmp;
-//   // tmp = _fixedValue = this->_fixedValue - rhs.getRawBits();
-//   // return tmp;
-//   return (this->_fixedValue - rhs.getRawBits());
-// }
-//
-// Fixed Fixed::operator-(Fixed const &rhs)
-// {
-//   return Fixed(this->_fixedValue - rhs.getRawBits());
-// }
-//
-// Fixed Fixed::operator*(Fixed const &rhs)
-// {
-//   return Fixed(this->toFloat() * rhs.toFloat());
-// }
-//
-// Fixed Fixed::operator/(Fixed const &rhs)
-// {
-//   return (this->_fixedValue / rhs.getRawBits());
-// }
-
 int Fixed::toInt(void) const
 {
   return (this->_fixedValue / (1 << Fixed::_fractBits));

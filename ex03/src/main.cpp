@@ -8,13 +8,13 @@ int main()
   // Point c(-8.27f, 2.84f);
   // Point point(1.48f, 6.39f);
 
-  Point a(-16, 0);
+  Point a(-16, 4);
   Point b(-12, 0);
-  Point c(-14, 4);
-  Point point(-12, 4);
+  Point c(-14, 2);
+  Point point(-12, 1);
 
   if (bsp(a, b, c, point) == true)
-    std::cout << "dedans" << std::endl;
+    std::cout << "Point is inside the triangle" << std::endl;
   else
-    std::cout << "padedans" << std::endl;
+    std::cout << "Point is outside the triangle" << std::endl;
 }

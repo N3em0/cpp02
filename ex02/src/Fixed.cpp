@@ -22,7 +22,7 @@ Fixed &Fixed::operator=(Fixed const &rhs)
 {
   if (this != &rhs)
     this->_fixedValue = rhs.getRawBits();
-  return *this;
+  return (*this);
 }
 
 bool Fixed::operator>(Fixed const &rhs)

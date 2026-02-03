@@ -25,6 +25,6 @@ private:
   static const int _fractBits = 8;
 };
 
-std::ostream &operator<<(std::ostream &o, Fixed const &f);
+std::ostream &operator<<(std::ostream &o, Fixed const &rhs);
 
 #endif

@@ -15,14 +15,12 @@ Fixed::Fixed(const int iValue)
     : _fixedValue(roundf(iValue * (1 << Fixed::_fractBits)))
 {
   std::cout << "Int constructor called" << std::endl;
-  // this->_fixedValue = roundf(iValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::Fixed(const float fValue)
     : _fixedValue(round(fValue * (1 << Fixed::_fractBits)))
 {
   std::cout << "Float constructor called" << std::endl;
-  // this->_fixedValue = roundf(fValue * (1 << Fixed::_fractBits));
 }
 
 Fixed::~Fixed(void) { std::cout << "Destructor called" << std::endl; }
@@ -49,8 +47,8 @@ int Fixed::getRawBits(void) const { return this->_fixedValue; }
 
 void Fixed::setRawBits(int const raw) { this->_fixedValue = raw; }
 
-std::ostream &operator<<(std::ostream &o, Fixed const &f)
+std::ostream &operator<<(std::ostream &o, Fixed const &rhs)
 {
-  o << f.toFloat();
+  o << rhs.toFloat();
   return o;
 }
