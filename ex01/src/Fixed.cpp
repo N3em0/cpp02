@@ -18,7 +18,7 @@ Fixed::Fixed(const int iValue)
 }
 
 Fixed::Fixed(const float fValue)
-    : _fixedValue(round(fValue * (1 << Fixed::_fractBits)))
+    : _fixedValue(roundf(fValue * (1 << Fixed::_fractBits)))
 {
   std::cout << "Float constructor called" << std::endl;
 }
